@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4f6fb">
+<title>User Management Table UI Upgrade</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<main class="page">
+  <header class="hero">
+    <h1>USER MANAGEMENT<br>TABLE UI UPGRADE</h1>
+    <p>HTML | CSS</p>
+  </header>
+
+  <section class="basic-section">
+    <h2>Basic Table UI</h2>
+    <div class="basic-card">
+      <table class="basic-table">
+        <thead><tr><th>ID</th><th>Name</th><th>Role</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>#001</td><td>Ajay Sharma</td><td>UI Designer</td><td><span class="status active">Active</span></td></tr>
+          <tr><td>#002</td><td>Rahul Karma</td><td>Frontend</td><td><span class="status pending">Pending</span></td></tr>
+          <tr><td>#003</td><td>Neha Verma</td><td>UI/UX</td><td><span class="status offline">Offline</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="follow-banner">FOLLOW FOR MORE UI INSPIRATION</div>
+
+  <section class="premium-section">
+    <h2>Premium Table UI</h2>
+    <div class="premium-card">
+      <div class="toolbar">
+        <label class="search-box">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.5"/><path d="m16 16 4.2 4.2"/></svg>
+          <input id="searchInput" type="search" placeholder="Search users..." aria-label="Search users">
+        </label>
+        <div class="toolbar-actions">
+          <select id="statusFilter" class="filter-select" aria-label="Filter by status">
+            <option value="All">☷ Filter</option><option>Active</option><option>Pending</option><option>Offline</option>
+          </select>
+          <button id="addUserBtn" class="add-button" type="button">+ Add User</button>
+        </div>
+      </div>
+
+      <div class="table-scroll">
+        <table class="premium-table">
+          <thead><tr>
+            <th class="check-cell"><input id="selectAll" type="checkbox" aria-label="Select all visible users"></th>
+            <th>User</th><th>Role</th><th>Status</th><th>Action</th>
+          </tr></thead>
+          <tbody id="userRows"></tbody>
+        </table>
+      </div>
+
+      <div class="table-footer">
+        <span id="resultCount">Showing 1-3 of 20 Users</span>
+        <nav class="pagination" aria-label="User table pages">
+          <button id="prevPage" type="button" aria-label="Previous page">‹</button>
+          <div id="pageButtons"></div>
+          <button id="nextPage" type="button" aria-label="Next page">›</button>
+        </nav>
+      </div>
+      <div class="selection-bar" id="selectionBar" hidden>
+        <span id="selectionText">0 selected</span>
+        <button id="clearSelection" type="button">Clear selection</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="code-panels" aria-label="HTML and CSS source preview">
+    <article class="code-panel">
+      <div class="code-head"><span class="traffic"><i></i><i></i><i></i></span>HTML</div>
+      <pre><code>&lt;div class="table-card premium-card"&gt;
+  &lt;div class="table-toolbar"&gt;
+    &lt;div class="search-box"&gt;
+      &lt;i class="fa-solid fa-magnifying-glass"&gt;&lt;/i&gt;
+      &lt;input placeholder="Search users..."&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;table class="premium-table"&gt;
+    &lt;thead&gt;
+      &lt;tr&gt;
+        &lt;th&gt;&lt;input type="checkbox"&gt;&lt;/th&gt;
+        &lt;th&gt;User&lt;/th&gt;
+        &lt;th&gt;Role&lt;/th&gt;
+        &lt;th&gt;Status&lt;/th&gt;
+        &lt;th&gt;Action&lt;/th&gt;
+      &lt;/tr&gt;
+    &lt;/thead&gt;
+  &lt;/table&gt;
+&lt;/div&gt;</code></pre>
+    </article>
+    <article class="code-panel">
+      <div class="code-head"><span class="traffic"><i></i><i></i><i></i></span>CSS</div>
+      <pre><code>.premium-table thead th {
+  padding: 16px 20px;
+  background: #2f80ed;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  border-bottom: 1px solid #e5e7eb;
+  text-align: left;
+}
+.premium-table tbody tr:hover {
+  background: rgba(29, 148, 255, .05);
+  transform: translateY(-3px);
+}
+.premium-table tbody td {
+  padding: 16px 20px;
+  border-bottom: 1px solid #edf2f8;
+  color: #444;
+  font-size: 15px;
+}</code></pre>
+    </article>
+  </section>
+</main>
+
+<dialog id="userDialog" class="user-dialog">
+  <form id="userForm" method="dialog">
+    <div class="dialog-head"><h3 id="dialogTitle">Add User</h3><button type="button" id="closeDialog" class="dialog-close" aria-label="Close">×</button></div>
+    <label>Full name<input name="name" id="userName" required maxlength="60" placeholder="e.g. Priya Singh"></label>
+    <label>Email<input name="email" id="userEmail" type="email" required placeholder="name@example.com"></label>
+    <label>Role<select name="role" id="userRole"><option>UI Designer</option><option>Frontend</option><option>UI/UX</option><option>Backend</option><option>Project Manager</option></select></label>
+    <label>Status<select name="status" id="userStatus"><option>Active</option><option>Pending</option><option>Offline</option></select></label>
+    <div class="dialog-actions"><button type="button" id="cancelDialog" class="secondary-button">Cancel</button><button type="submit" class="add-button">Save User</button></div>
+  </form>
+</dialog>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="js/app.js"></script>
+</body>
+</html>
